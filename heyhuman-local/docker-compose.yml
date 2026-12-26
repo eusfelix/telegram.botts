@@ -1,0 +1,28 @@
+# heyhuman-local — rulare în Docker.
+#   docker compose up -d   → deschide http://127.0.0.1:3939 și lipește token-ul (sau: echo "BOT_TOKEN=123456:ABC..." > .env)
+# Cheia de acces MCP se generează la prima pornire (vezi `docker compose logs`) și stă în volumul `data`.
+# Poți seta și MCP_API_KEY / OWNER_TELEGRAM_ID în .env.
+
+services:
+  heyhuman-local:
+    image: ghcr.io/eusfelix/heyhuman-local:latest
+    # build: .          # ← decomentează ca să construiești local din sursă
+    container_name: heyhuman-local
+    restart: unless-stopped        # revine după reboot / crash
+    env_file:
+      - path: .env
+        required: false            # fără .env: setezi token-ul din GUI (http://127.0.0.1:3939)
+    environment:
+      - MCP_TRANSPORT=http
+      - HOST=0.0.0.0               # în container; portul e publicat doar pe loopback mai jos
+      - PORT=3000
+      - GUI_HOST=0.0.0.0           # GUI-ul: în container; publicat mai jos doar pe loopback
+      - GUI_PORT=3939
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+      - "127.0.0.1:3939:3939"        # GUI (portul trebuie să fie 3939 și pe host — verificare Host anti-rebinding)
+    volumes:
+      - data:/data
+
+volumes:
+  data:

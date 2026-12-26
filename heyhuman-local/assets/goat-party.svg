@@ -1,0 +1,59 @@
+<svg width="240" height="240" xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 240 252" role="img" aria-label="Capra sărbătorește"><style>
+.hh-hoof{transform-origin:184px 236px;animation:hh-wave 1.2s ease-in-out infinite}
+@keyframes hh-wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.hh-lines{animation:hh-fade 1.2s ease-in-out infinite}
+@keyframes hh-fade{0%,100%{opacity:.2}50%{opacity:1}}
+.hh-q{transform-origin:196px 48px;animation:hh-pop 1.6s ease-in-out infinite}
+@keyframes hh-pop{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.1) rotate(5deg)}}
+.hh-zzz text{animation:hh-float 2.4s ease-in-out infinite}
+.hh-zzz text:nth-child(2){animation-delay:.4s}.hh-zzz text:nth-child(3){animation-delay:.8s}
+@keyframes hh-float{0%{opacity:0;transform:translateY(10px)}40%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.hh-confetti{animation:hh-fall 2.2s ease-in-out infinite}
+@keyframes hh-fall{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+.hh-hat{transform-origin:120px 52px;animation:hh-wobble 1.4s ease-in-out infinite}
+@keyframes hh-wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.hh-shake{transform-origin:120px 160px;animation:hh-shake .5s ease-in-out infinite}
+@keyframes hh-shake{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
+.hh-sweat{animation:hh-drip 1.6s ease-in infinite}
+@keyframes hh-drip{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+.hh-bang{animation:hh-pop 1s ease-in-out infinite;transform-origin:37px 60px}
+.hh-eye{animation:hh-blink 5s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes hh-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+</style>
+  <g class="hh-confetti"><rect x="26" y="30" width="9" height="9" rx="2" fill="#e8736f" transform="rotate(20 30 34)"/><rect x="196" y="26" width="9" height="9" rx="2" fill="#4cc3a4" transform="rotate(-18 200 30)"/><circle cx="208" cy="84" r="5" fill="#e4a63a"/><circle cx="22" cy="92" r="5" fill="#6e8fe8"/><rect x="214" y="124" width="8" height="8" rx="2" fill="#e8736f" transform="rotate(35 218 128)"/><rect x="12" y="140" width="8" height="8" rx="2" fill="#4cc3a4" transform="rotate(-25 16 144)"/><path d="M46 14 q6 6 0 12 q-6 6 0 12" fill="none" stroke="#e4a63a" stroke-width="3" stroke-linecap="round"/><path d="M178 8 q6 6 0 12 q-6 6 0 12" fill="none" stroke="#6e8fe8" stroke-width="3" stroke-linecap="round"/></g>
+  
+  <path d="M52 240 C54 202 74 176 100 166 L140 166 C166 176 186 202 188 240 Z" fill="#b8692e" stroke="#5b3a1f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M96 190 C104 214 112 232 120 240 C128 232 136 214 144 190 C132 200 108 200 96 190Z" fill="#f4e7cf" opacity=".9"/>
+  <path d="M120 176 C110 194 108 212 113 234 C116 222 119 212 120 200 C121 212 124 222 127 234 C132 212 130 194 120 176Z" fill="#f4e7cf" stroke="#e3cfa8" stroke-width="1.5" class="hh-beard"/>
+  <g >
+    <g transform="rotate(-14 78 106)">
+      <path d="M80 94 C54 80 26 86 8 106 C28 124 58 122 82 114 Z" fill="#f4e7cf" stroke="#5b3a1f" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M72 100 C54 94 36 98 24 106 C38 114 56 114 74 110 Z" fill="#9a4a3c" opacity=".85"/>
+    </g>
+  </g>
+  <g transform="translate(240 0) scale(-1 1)">
+    <g transform="rotate(-14 78 106)">
+      <path d="M80 94 C54 80 26 86 8 106 C28 124 58 122 82 114 Z" fill="#f4e7cf" stroke="#5b3a1f" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M72 100 C54 94 36 98 24 106 C38 114 56 114 74 110 Z" fill="#9a4a3c" opacity=".85"/>
+    </g>
+  </g>
+  <g >
+    <path d="M97 62 C84 30 46 24 26 58 C21 67 22 76 25 84 C36 60 64 56 86 78 Z" fill="#b39563" stroke="#7a6040" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M80 44 C72 41 64 41 58 44 M64 38 C58 38 50 41 45 46 M54 52 C48 52 41 55 37 61" fill="none" stroke="#7a6040" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g transform="translate(240 0) scale(-1 1)">
+    <path d="M97 62 C84 30 46 24 26 58 C21 67 22 76 25 84 C36 60 64 56 86 78 Z" fill="#b39563" stroke="#7a6040" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M80 44 C72 41 64 41 58 44 M64 38 C58 38 50 41 45 46 M54 52 C48 52 41 55 37 61" fill="none" stroke="#7a6040" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <path d="M120 38 C160 38 182 72 178 110 C175 142 154 172 120 182 C86 172 65 142 62 110 C58 72 80 38 120 38Z" fill="#b8692e" stroke="#5b3a1f" stroke-width="2.5"/>
+  <path d="M120 47 C150 47 166 74 162 106 C159 134 144 160 120 170 C96 160 81 134 78 106 C74 74 90 47 120 47Z" fill="#f4e7cf"/>
+  <path d="M92 84 C82 96 80 114 85 130 C89 117 92 102 99 92Z M148 84 C158 96 160 114 155 130 C151 117 148 102 141 92Z" fill="#4d3a30" opacity=".55"/>
+  <path d="M104 52 C112 46 128 46 136 52 C128 50 112 50 104 52Z" fill="#fff" opacity=".6"/>
+  <ellipse cx="120" cy="152" rx="27" ry="23" fill="#fbf3e2" stroke="#e3cfa8" stroke-width="1.5"/>
+  <ellipse cx="120" cy="140" rx="12" ry="7.5" fill="#cf948a" stroke="#5b3a1f" stroke-width="1.5"/>
+  <path d="M113 140 q-1 -3 3 -3 M127 140 q1 -3 -3 -3" stroke="#2a2220" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M120 147 v6" stroke="#5b3a1f" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M91 103 Q100 92 109 103" fill="none" stroke="#2a2220" stroke-width="3.2" stroke-linecap="round"/><path d="M131 103 Q140 92 149 103" fill="none" stroke="#2a2220" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="88" cy="128" rx="8" ry="5" fill="#e8736f" opacity=".35"/><ellipse cx="152" cy="128" rx="8" ry="5" fill="#e8736f" opacity=".35"/><path d="M103 159 Q120 182 137 159 Z" fill="#2a2220" stroke="#5b3a1f" stroke-width="2" stroke-linejoin="round"/><path d="M111 171 Q120 164 129 171 Q120 178 111 171Z" fill="#d86a73"/>
+  <g class="hh-hat"><path d="M120 -4 L98 52 L142 52Z" transform="translate(0 0)" fill="#e8736f" stroke="#5b3a1f" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M110 24 l24 0 M104 38 l32 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/><circle cx="120" cy="-4" r="7" fill="#e4a63a" stroke="#5b3a1f" stroke-width="2"/></g></svg>
