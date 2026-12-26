@@ -1,0 +1,51 @@
+{
+  "name": "heyhuman-local",
+  "version": "0.2.0",
+  "description": "Self-hosted Telegram MCP bridge for AI agents (one bot, one owner, no database) — HeyHuman Local",
+  "keywords": [
+    "telegram",
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "bot",
+    "bridge",
+    "self-hosted"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "build:sea": "node scripts/build-sea.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "dotenv": "^16.4.5",
+    "grammy": "^1.30.0",
+    "zod": "^4.6.7"
+  },
+  "bin": {
+    "heyhuman-local": "src/index.js"
+  },
+  "files": [
+    "src",
+    ".env.example",
+    "LICENSE",
+    "README.md",
+    "README.ro.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eusfelix/heyhuman.git",
+    "directory": "heyhuman-local"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

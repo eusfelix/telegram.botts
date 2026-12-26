@@ -1,0 +1,22 @@
+{
+  "name": "heyhuman-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server + Telegram bot for heyhuman.felixpopovici.ro",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "dotenv": "^16.4.5",
+    "grammy": "^1.30.0",
+    "mysql2": "^3.11.0",
+    "zod": "^4.6.7"
+  }
+}

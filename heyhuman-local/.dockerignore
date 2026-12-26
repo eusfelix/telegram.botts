@@ -1,0 +1,15 @@
+node_modules
+.env
+.env.*
+!.env.example
+.git
+.forgejo
+test
+*.log
+Dockerfile
+docker-compose.yml
+.dockerignore
+README*.md
+dist
+scripts
+assets

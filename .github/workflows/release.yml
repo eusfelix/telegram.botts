@@ -1,0 +1,155 @@
+# HeyHuman Local — release.
+# Trigger: tag `v*` — pus AUTOMAT de Forgejo (scripts/publish-github.sh, PUBLISH_TAG=1) la fiecare merge în `production`
+# când heyhuman-local/ s-a schimbat; poate fi pus și manual. Versiunea din tag e scrisă în package.json la build.
+# Produce: binare standalone (Node SEA) pentru Windows / macOS / Linux, bundle-ul .mjs, sume SHA-256,
+# release GitHub și imagine Docker multi-arch pe ghcr.io/<owner>/heyhuman-local.
+# NU publică nimic la `push` pe main — doar la tag.
+
+name: Release heyhuman-local
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+defaults:
+  run:
+    working-directory: heyhuman-local
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Stamp version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+      - run: npm test
+      - run: npm run build
+      - name: Smoke — bundle
+        run: node dist/heyhuman-local.mjs --version
+      - name: Smoke — install plan (dry-run)
+        run: node dist/heyhuman-local.mjs install --dry-run --token 123456:ABCDEFGHIJKLMNOP
+
+  binaries:
+    name: Binary (${{ matrix.target }})
+    needs: test
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest,    target: linux-x64 }
+          - { os: ubuntu-24.04-arm, target: linux-arm64 }
+          - { os: macos-15-intel,   target: macos-x64 }
+          - { os: macos-latest,     target: macos-arm64 }
+          - { os: windows-latest,   target: windows-x64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Stamp version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+      - run: npm run build:sea
+      - name: Smoke — binary
+        shell: bash
+        run: |
+          f=$(ls dist/heyhuman-local-* | grep -v sha256 | head -1)
+          "$f" --version
+          "$f" install --dry-run --token 123456:ABCDEFGHIJKLMNOP | head -5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ matrix.target }}
+          path: |
+            heyhuman-local/dist/heyhuman-local-*
+          if-no-files-found: error
+
+  bundle:
+    name: Bundle (.mjs)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Stamp version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle
+          path: |
+            heyhuman-local/dist/heyhuman-local.mjs
+            heyhuman-local/dist/heyhuman-local.mjs.sha256
+
+  release:
+    name: GitHub release
+    needs: [binaries, bundle]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Checksums + release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && ls -la && cat *.sha256 > SHA256SUMS.txt
+          gh release create "${{ github.ref_name }}" --repo "${{ github.repository }}" \
+            --title "HeyHuman Local ${{ github.ref_name }}" --generate-notes \
+            heyhuman-local-* heyhuman-local.mjs SHA256SUMS.txt
+
+  docker:
+    name: Docker image (ghcr.io)
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stamp version from tag
+        working-directory: heyhuman-local
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        run: |
+          echo "repo=ghcr.io/$(echo '${{ github.repository_owner }}' | tr A-Z a-z)/heyhuman-local" >> "$GITHUB_OUTPUT"
+          echo "ver=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: heyhuman-local
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.repo }}:${{ steps.meta.outputs.ver }}
+            ${{ steps.meta.outputs.repo }}:latest
